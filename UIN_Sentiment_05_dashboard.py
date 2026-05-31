@@ -297,31 +297,35 @@ else:
 
 st.divider()
 st.subheader('💡 Key Insights')
-
+ 
 neg_pct = neg_count / max(total, 1) * 100
-
+ 
 insight_col1, insight_col2 = st.columns(2)
-
+ 
 with insight_col1:
     st.markdown(f"""
     <div class="insight-box">
-    <b>📌 Temuan Utama</b><br><br>
+    <span style="color:#1a1a1a">
+    <b>Temuan Utama</b><br><br>
     • <b>{neg_pct:.1f}%</b> komentar bersifat negatif dari total <b>{total:,}</b> sampel<br>
     • Sentimen negatif mendominasi diskusi publik tentang UIN<br>
     • Komentar negatif cenderung mendapat lebih banyak <i>like</i> (validasi sosial)
+    </span>
     </div>
     """, unsafe_allow_html=True)
-
+ 
 with insight_col2:
     if 'topic_label' in df.columns:
         top_topic = df[df['sentiment'] == 'negatif']['topic_label'].value_counts()
         top_topic_name = top_topic.index[0] if len(top_topic) > 0 else 'Belum dianalisis'
         st.markdown(f"""
         <div class="insight-box">
+        <span style="color:#1a1a1a">
         <b>🏷️ Topik Keluhan Dominan</b><br><br>
         • Narasi terbanyak: <b>{top_topic_name}</b><br>
         • Keluhan bersifat berulang & konsisten lintas video<br>
         • Diperkuat oleh komentar dengan ratusan <i>like</i>
+        </span>
         </div>
         """, unsafe_allow_html=True)
 
